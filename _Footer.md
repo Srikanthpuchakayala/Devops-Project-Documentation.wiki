@@ -23,3 +23,32 @@ AWS Jenkins Kubernetes Integration
 11. http://54.242.161.179:8080/ # copy the public ip of the jenkins server with port :8080 paste it in the browser.
 
 12.Enter the password and configure the user and password for handy.
+
+#Installing docker on ubuntu
+
+13.sudo curl -fsSL get.docker.com | /bin/bash
+
+# Add Jenkins server to docker machine to execute jenkins as user.
+14. sudo usermod -aG docker jenkins
+ 
+# Restart Jenkins 
+15.sudo systemctl restart jenkins
+
+
+
+# Installing  2 ubuntu seervers for master node and slave  node.
+
+16. Install 2 ubuntu servers and configure security groups to Custom tcp to anywhere. 
+
+17.
+
+
+
+
+
+
+
+
+
+
+
