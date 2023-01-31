@@ -34,15 +34,9 @@ AWS Jenkins Kubernetes Integration
 # Restart Jenkins 
 15.sudo systemctl restart jenkins
 
-
-
 # Installing  2 ubuntu seervers for master node and slave  node.
 
 16. Install 2 ubuntu servers and configure security groups to Custom tcp to anywhere. 
-
-17.
-
-
 
 
 Setup Kubernetes (K8s) Cluster on AWS
@@ -51,23 +45,42 @@ Create Ubuntu EC2 instance
 install AWSCLI
 
  curl https://s3.amazonaws.com/aws-cli/awscli-bundle.zip -o awscli-bundle.zip
+ 
  apt install unzip python
+
  unzip awscli-bundle.zip
- #sudo apt-get install unzip - if you dont have unzip in your system
- ./awscli-bundle/install -i /usr/local/aws -b /usr/local/bin/aws
-Install kubectl on ubuntu instance
+ 
+#sudo apt-get install unzip - if you dont have unzip in your system
+ 
+./awscli-bundle/install -i /usr/local/aws -b /usr/local/bin/aws
 
-curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl
+
+## **Install kubectl on ubuntu instance**
+
+ curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes- 
+ release/release/stable.txt)/bin/linux/amd64/kubectl
+
  chmod +x ./kubectl
+ 
  sudo mv ./kubectl /usr/local/bin/kubectl
-Install kops on ubuntu instance
+ 
+ kubectl  version
 
- curl -LO https://github.com/kubernetes/kops/releases/download/$(curl -s https://api.github.com/repos/kubernetes/kops/releases/latest | grep tag_name | cut -d '"' -f 4)/kops-linux-amd64
+
+
+
+**### Install kops on ubuntu instance**
+
+ curl -LO https://github.com/kubernetes/kops/releases/download/$(curl -s https://api.github.com/repos/kubernetes/kops/releases/latest | grep 
+ tag_name | cut -d '"' -f 4)/kops-linux-amd64
+ 
  chmod +x kops-linux-amd64
- sudo mv kops-linux-amd64 /usr/local/bin/kops
-Create an IAM user/role with Route53, EC2, IAM and S3 full access
 
-Attach IAM role to ubuntu instance
+ sudo mv kops-linux-amd64 /usr/local/bin/kops
+ 
+**## Create an IAM user/role with Route53, EC2, IAM and S3 full access**
+
+**## Attach IAM role to ubuntu instance**
 
 # Note: If you create IAM user with programmatic access then provide Access keys. Otherwise region information is enough
 aws configure
