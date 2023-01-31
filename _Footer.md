@@ -83,7 +83,11 @@ install AWSCLI
 **## Attach IAM role to ubuntu instance**
 
 # Note: If you create IAM user with programmatic access then provide Access keys. Otherwise region information is enough
+
 aws configure
+
+
+
 Create a Route53 private hosted zone (you can create Public hosted zone if you have a domain)
 
 Routeh53 --> hosted zones --> created hosted zone  
