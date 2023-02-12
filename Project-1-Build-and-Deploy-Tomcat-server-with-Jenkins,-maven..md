@@ -1,0 +1,1 @@
+install git and and configure Github account on local machine (Mac Terminal)
