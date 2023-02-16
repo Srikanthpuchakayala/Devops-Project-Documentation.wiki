@@ -95,6 +95,71 @@
    43  docker ps
    44  history
 
-  
+
+
+
+
+
+ 1  sudo apt update
+    2  java -version
+    3  curl -fsSL https://pkg.jenkins.io/debian/jenkins.io.key | sudo tee \   /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+    4  echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \   https://pkg.jenkins.io/debian binary/ | sudo tee \   /etc/apt/sources.list.d/jenkins.list > /dev/null
+    5  sudo apt-get update
+    6  sudo apt-get install jenkins
+    7  sudo systemctl enable jenkins
+    8  sudo systemctl start jenkins
+    9  sudo systemctl status jenkins
+   10  sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+   11  ssh-keygen
+   12  cd .ssh
+   13  dir
+   14  cd ..
+   15  ssh-keygen
+   16  cd .ssh
+   17  dir
+   18  cat id_rsa
+   19  cat id_rsa.pub
+   20  cd ..
+   21  cd  /var/lib/jenkins/workspace/node-todo-app
+   22  dir
+   23  sudo apt install nodejs
+   24  sudo apt install npm
+   25  clear
+   26  sudo npm install
+   27  node app.js
+   28  history
+   29  sudo rm Dockerfile
+   30  sudo apt install docker.io
+   31  vim Dockerfile
+   32  sudo vim Dockerfile
+   33  docker build . -t node-app-todo
+   34  sudo usermod -a -G docker $USER
+   35  docker build . -t node-app-todo
+   36  history
+   37  sudo reboot
+   38  cd
+   39  cd /var/lib/jenkins/workspace/node-todo-app
+   40  docker build . -t node-app-todo
+   41  docker run -d --name node-todo-app -p 8000:8000 todo-node-app
+   42  docker run -d --name node-app-todo -p 8000:8000 node-app-todo
+   43  docker ps
+   44  history
+   45  docker ps
+   46  sudo docker kill ab571106cc25
+   47  docker ps
+   48  Go to jenkins job (Project node-todo-app)
+   49  Execute shell (Inside)
+   50  docker build . -t node-app-todo
+   51  docker run -d --name node-app-todo -p 8000:8000 node-app-todo
+   52  sudo chmod 777 /var/lib/jenkins/workspace/node-todo-app
+   53   sudo usermod -a -G docker jenkins
+   54   sudo systemctl restart jenkins
+   55 # build the job again.
+  For Automate
+   56 docker ps 
+   57  sudo docker kill c1d32f8c2b59 
+   58 sudo docker rm  c1d32f8c2b59 
+   59  Goto Dashboard ,[Manage Jenkins],[Plugin Manager]
+   60  look for GitHub Integration
 
 
