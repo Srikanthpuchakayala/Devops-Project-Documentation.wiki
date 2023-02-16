@@ -161,5 +161,13 @@
    58 sudo docker rm  c1d32f8c2b59 
    59  Goto Dashboard ,[Manage Jenkins],[Plugin Manager]
    60  look for GitHub Integration
+   61  go to github and look for webhook , new ( https://github.com/Srikanthpuchakayala/node-todo-cicd/settings/hooks/new)
+   62 Payload URL: add the jenkins url with (github-webhook) extension ((Payload URL:http://34.205.142.17:8080/github-webhook/)
+   63 Content type:application/json
+   64  Which events would you like to trigger this webhook?:  Just the push event.
+   65 add the tick (Active).
+   66  add the webhook.
+   67  go to jenkins jo and configure, Build Triggers, GitHub hook trigger for GITScm polling  (Select) Save and apply.
+   68  change the code in the source code (Srikanthpuchakayala/node-todo-cicd/views/todo.ejs)
 
 
