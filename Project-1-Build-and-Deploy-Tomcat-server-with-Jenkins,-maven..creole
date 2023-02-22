@@ -262,7 +262,7 @@ Branches to build?
 Build Triggers 
 Build whenever a SNAPSHOT dependency is built
 Poll SCM
-* * * * *
+     * * * * * 
 
 
 Build
