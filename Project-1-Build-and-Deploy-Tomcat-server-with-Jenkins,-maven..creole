@@ -126,3 +126,163 @@ Manage Jenkins > Jenkins Plugins > available > github
 Configure git path
 
 Manage Jenkins > Global Tool Configuration > git
+
+
+
+**Installing and configuring Jdk 11 and tomcat on Tomcat server **
+
+Install an EC2 (Amazon ami) with port 8080(SG)
+
+**install jdk 11 **
+
+amazon-linux-extras install epel 
+amazon-linux-extras install java-openjdk11  
+
+
+**Install Apache Tomcat**
+
+cd /opt
+
+yum install wget
+
+wget https://dlcdn.apache.org/tomcat/tomcat-10/v10.1.5/bin/apache-tomcat-10.1.5.tar.gz
+
+tar -xvzf apache-tomcat-10.1.5.tar.gz
+
+mv apache-tomcat-10.1.5 tomcat
+
+cd tomcat
+
+ll
+
+./startup.sh
+
+Copy the EC2(tomcat) public Ip and paste it in the browser 54.237.66.134:8080
+
+Goto Manager APp On the tomcat web page , we cant access the page. we need to update the context.html file. for that 
+
+
+cd ../..
+
+pwd --- it should be in /opt
+
+ll
+
+cd tomcat
+ 
+find / -name context.xml
+
+vi /opt/tomcat/webapps/manager/META-INF/context.xml   ## comment the value <!--  -->
+
+<!--  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+  allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />  -->
+
+
+vi /opt/tomcat/webapps/host-manager/META-INF/context.xml
+
+<!--  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+  allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />  -->
+
+
+ll
+
+cd  bin
+
+ll
+
+./shutdown.sh
+
+h  ### now if you refresh the tomcat  web page  it ask for credentials
+
+
+cd ..
+
+ll 
+
+vi tomcat-users.xml
+
+ <role rolename="manager-gui"/>
+ <role rolename="manager-script"/>
+ <role rolename="manager-jmx"/>
+ <role rolename="manager-status"/>
+ <user username="admin" password="admin" roles="manager-gui, manager-script, manager-jmx, manager-status"/>
+ <user username="deployer" password="deployer" roles="manager-script"/>
+ <user username="tomcat" password="s3cret" roles="manager-gui"/>
+
+ln -s /opt/tomcat/bin/startup.sh /usr/local/bin/tomcatup
+
+echo $PATH
+ln -s /opt/tomcat/bin/shutdown.sh /usr/local/bin/tomcatdown
+
+tomcatdown
+
+tomcatup 
+
+
+103  chmod +x /opt/tomcat/bin/startup.sh
+  104  chmod +x /opt/apache-tomcat-<version>/bin/shutdown.sh
+  105  chmod +x /opt/tomcat/bin/shutdown.sh
+  106  tomcatdown
+  107  ln -s /opt/tomcat/bin/startup.sh /usr/local/bin/tomcatup
+  108  n -s /opt/tomcat/bin/shutdown.sh /usr/local/bin/tomcatdown
+ 
+Username: tomcat 
+password: s3cret
+
+
+Login into jenkins 
+
+
+manage jenkins / manage plugins 
+
+download : Deploy to container
+
+
+Manage Jenkins
+Credentials
+System
+Global credentials (unrestricted)
+deployer /****** (tomcat_deployer)
+
+Kind:      Username with password 
+Username:  deployer 
+Password:  Password
+ID:        tomcat_deployer
+save 
+
+
+build anew job 
+name: buildanddeployjob
+
+Source Code Management: git (URL :   https://github.com/Srikanthpuchakayala/hello-world.git)
+
+Branches to build? 
+*/master
+
+Build Triggers 
+Build whenever a SNAPSHOT dependency is built
+Poll SCM
+* * * * *
+
+
+Build
+pom.xml
+
+Post Steps
+Run regardless of build result
+
+Post-build Actions
+Deploy war/ear to a container
+**/*.war
+
+Containers
+Tomcat 8.x Remote
+Credentials (Tomcat_ddeployer)
+Tomcat URL:  http://54.237.66.134:8080/
+
+Save aPPLY 
+Build Job 
+
+
+Go to the browser : refresh >webapps 
+loginform
