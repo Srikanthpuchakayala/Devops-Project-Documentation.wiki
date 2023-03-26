@@ -1,3 +1,6 @@
+This project works fine on AWS Amazon linux 2  free tier t2.micro 
+
+
 * In this small project, we are going to containerize a web application through DOCKER by using JENKINS as the deployment tool. 
   
   So, in all we will need GIT, JENKINS and DOCKER. So, these are the following steps I drafted to help you go through this project.
@@ -59,23 +62,43 @@ Manage Jenkins → Configure system → Publish over SSH → add Docker server a
 
 sudo yum update –y
 
- sudo wget -O /etc/yum.repos.d/jenkins.repo \
-    https://pkg.jenkins.io/redhat-stable/jenkins.repo
+sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
 
 sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
 
-sudo yum update -y
+amazon-linux-extras install epel 
 
-sudo yum install java-1.8.0
+amazon-linux-extras install java-openjdk11  
 
-sudo yum remove java-1.7.0-openjdk
+#on RedHat/CentOs 
 
-sudo wget -O /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redhat/jenkins.repo
+#yum install epel-release # repository that provides 'daemonize'
 
-sudo rpm — import https://pkg.jenkins.io/redhat/jenkins.io.key
+#yum install java-11-openjdk-devel
 
-sudo yum install jenkins -y
+#yum install jenkins
 
-sudo service jenkins start
+# Start jenkins serviceservice jenkins start
 
-sudo systemctl enable jenkins
+# Setup Jenkins to start at boot,
+
+chkconfig jenkins on
+
+Jenkins is Up and running 
+
+
+
+Manage Jenkins → Configure system →(Add plugin first from manage plugins ) Publish over SSH → add Docker server and credentials
+Username and password  Publish over SSH  (name:Docker_host,Hostname:Private IP,Username:dockervRam    (Tick the authentication) vi /etc/ssh/sshd_config
+
+uncomment  password authentication (yes) and comment no)
+
+
+
+
+** Create Jenkins job**
+
+
+Repository : https://github.com/4vanessa/vantech.git
+
+Branches to build : */main
